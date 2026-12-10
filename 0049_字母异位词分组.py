@@ -11,3 +11,18 @@ class Solution:
             anagram_map[sorted_key].append(s)
 
         return list(anagram_map.values())
+
+
+
+
+from collections import defaultdict
+
+class Solution(object):
+    def groupAnagrams(self, strs):
+	      groups = defaultdict(list)
+	      for str in strs:
+		        count = [0] * 26
+		        for ch in str:
+		            count[ord(ch) - ord('a')] += 1
+		        groups[tuple(count)].append(str)
+		    return list(groups.values())
